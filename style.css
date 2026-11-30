@@ -367,7 +367,7 @@ strong { color: var(--white); }
 
 /* ── PORTAL LOGO BANNER STYLING ───────── */
 .portal-logo-banner {
-  width: 15%;
+  width: 5%;
   display: flex;
   justify-content: center;
   margin-bottom: 22px;
@@ -379,7 +379,7 @@ strong { color: var(--white); }
 }
 
 .portal-brand-logo {
-  width: 15%;
+  width: 5%;
   max-height: 100px;
   object-fit: contain;
   border-radius: 8px;
