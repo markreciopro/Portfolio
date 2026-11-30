@@ -370,7 +370,7 @@ strong { color: var(--white); }
   width: 5%;
   display: flex;
   justify-content: center;
-  margin-bottom: 22px;
+  margin-bottom: 12px;
   background: linear-gradient(135deg, rgba(26,45,74,0.6) 0%, rgba(13,27,46,0.9) 100%);
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -380,7 +380,7 @@ strong { color: var(--white); }
 
 .portal-brand-logo {
   width: 5%;
-  max-height: 100px;
+  max-height: 25px;
   object-fit: contain;
   border-radius: 8px;
   border: 1px solid rgba(74,138,181,0.3);
