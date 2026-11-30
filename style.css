@@ -367,7 +367,7 @@ strong { color: var(--white); }
 
 /* ── PORTAL LOGO BANNER STYLING ───────── */
 .portal-logo-banner {
-  width: 5%;
+  width: 25%;
   display: flex;
   justify-content: center;
   margin-bottom: 12px;
@@ -379,11 +379,11 @@ strong { color: var(--white); }
 }
 
 .portal-brand-logo {
-  width: 5%;
+  width: 25%;
   max-height: 25px;
   object-fit: contain;
   border-radius: 8px;
-  border: 1px solid rgba(74,138,181,0.3);
+  border: 1px solid rgba(24,78,81,0.3);
 }
 
 /* ── MAREC CAPABILITIES CARD ──────────── */
