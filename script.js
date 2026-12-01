@@ -1,28 +1,46 @@
-// ── Tab Navigation & Mobile Touch Interactivity ───────────────
+// ── Tab Navigation, Deferred PDF Loading & Touch Interactivity ──────────
 document.addEventListener("DOMContentLoaded", () => {
   const navLinks = document.querySelectorAll(".nav-link");
-  const tabs     = document.querySelectorAll(".tab-content, #tab-projects.card");
+  const tabs     = document.querySelectorAll(".tab-content");
+
+  // Load any deferred iframes inside a tab only when that tab is activated
+  // (prevents auto-downloads and speeds up initial page load)
+  const hydrateDeferredMedia = (container) => {
+    if (!container) return;
+    container.querySelectorAll("iframe[data-src]").forEach((frame) => {
+      if (!frame.getAttribute("src")) {
+        frame.setAttribute("src", frame.getAttribute("data-src"));
+      }
+    });
+  };
+
+  const activateTab = (target) => {
+    navLinks.forEach((btn) => {
+      const isMatch = btn.getAttribute("data-tab") === target;
+      btn.classList.toggle("active", isMatch);
+      btn.setAttribute("aria-selected", String(isMatch));
+    });
+
+    tabs.forEach((tab) => {
+      const isMatch = tab.id === `tab-${target}`;
+      tab.classList.toggle("active", isMatch);
+      tab.style.display = isMatch ? "block" : "none";
+      if (isMatch) {
+        hydrateDeferredMedia(tab);
+      }
+    });
+  };
+
+  // Initialize default active tab cleanly on load
+  const initialBtn = document.querySelector(".nav-link.active");
+  if (initialBtn) {
+    activateTab(initialBtn.getAttribute("data-tab"));
+  }
 
   navLinks.forEach((btn) => {
     btn.addEventListener("click", () => {
       const target = btn.getAttribute("data-tab");
-
-      // Update active nav button
-      navLinks.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-
-      // Show matching tab / section
-      tabs.forEach((tab) => {
-        if (tab.id === `tab-${target}`) {
-          tab.classList.add("active");
-          tab.style.display = "block";
-        } else {
-          tab.classList.remove("active");
-          if (tab.id.startsWith("tab-")) {
-            tab.style.display = "none";
-          }
-        }
-      });
+      activateTab(target);
 
       // Scroll smoothly to top on tab change for mobile & desktop
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -31,16 +49,15 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Shiftboard stream touch drag & horizontal scrolling support
+  // Shiftboard stream mouse drag & horizontal scrolling support
   const shiftboardTrack = document.querySelector(".marec-shiftboard-track");
-  const shiftboardList = document.getElementById("projectLoopList");
+  const shiftboardList  = document.getElementById("projectLoopList");
 
   if (shiftboardTrack && shiftboardList) {
     let isDown = false;
-    let startX;
-    let scrollLeft;
+    let startX = 0;
+    let scrollLeft = 0;
 
-    // Mouse events
     shiftboardTrack.addEventListener("mousedown", (e) => {
       isDown = true;
       shiftboardTrack.classList.add("active");
@@ -62,22 +79,9 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!isDown) return;
       e.preventDefault();
       const x = e.pageX - shiftboardTrack.offsetLeft;
-      const walk = (x - startX) * 2;
+      const walk = (x - startX) * 1.8;
       shiftboardTrack.scrollLeft = scrollLeft - walk;
     });
-
-    // Touch events for mobile swiping
-    shiftboardTrack.addEventListener("touchstart", (e) => {
-      startX = e.touches[0].pageX - shiftboardTrack.offsetLeft;
-      scrollLeft = shiftboardTrack.scrollLeft;
-    }, { passive: true });
-
-    shiftboardTrack.addEventListener("touchmove", (e) => {
-      if (!startX) return;
-      const x = e.touches[0].pageX - shiftboardTrack.offsetLeft;
-      const walk = (x - startX) * 1.5;
-      shiftboardTrack.scrollLeft = scrollLeft - walk;
-    }, { passive: true });
   }
 
   // Contract & Freelance Portal logo fallback
