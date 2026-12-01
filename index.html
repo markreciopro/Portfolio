@@ -3,45 +3,48 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Mark Anthony Recio | Data Science & Business Analytics & Management Consulting</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <title>Mark Anthony Recio | Data Science, Business Analytics &amp; Management Consulting</title>
+  <meta name="description" content="Portfolio of Mark Anthony Recio, MBA — Data & Reporting Analyst, HR & Payroll Coordinator, and Operations Leader in Las Vegas, NV." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="app">
 
     <!-- ── SIDEBAR / MOBILE NAV ──────────── -->
-    <nav class="sidebar">
+    <aside class="sidebar">
       <div class="sidebar-header">
         <h1 class="brand">Mark Anthony Recio</h1>
-        <p class="tag">Data Science & Business Analytics &amp; Management Consulting</p>
+        <p class="tag">Data Science, Business Analytics &amp; Management Consulting</p>
       </div>
 
-      <div class="nav">
-        <button class="nav-link active" data-tab="summary">Summary</button>
-        <button class="nav-link" data-tab="contract-site">Contract Website</button>
-        <button class="nav-link" data-tab="experience">Experience</button>
-        <button class="nav-link" data-tab="education">Education</button>
-        <button class="nav-link" data-tab="projects">Projects</button>
-        <button class="nav-link" data-tab="resume">Resume</button>
-        <button class="nav-link" data-tab="contact">Contact</button>
-      </div>
+      <nav class="nav" role="tablist" aria-label="Portfolio Sections">
+        <button type="button" class="nav-link active" role="tab" aria-selected="true" aria-controls="tab-summary" data-tab="summary">Summary</button>
+        <button type="button" class="nav-link" role="tab" aria-selected="false" aria-controls="tab-contract-site" data-tab="contract-site">Contract Website</button>
+        <button type="button" class="nav-link" role="tab" aria-selected="false" aria-controls="tab-experience" data-tab="experience">Experience</button>
+        <button type="button" class="nav-link" role="tab" aria-selected="false" aria-controls="tab-education" data-tab="education">Education</button>
+        <button type="button" class="nav-link" role="tab" aria-selected="false" aria-controls="tab-projects" data-tab="projects">Projects</button>
+        <button type="button" class="nav-link" role="tab" aria-selected="false" aria-controls="tab-resume" data-tab="resume">Resume</button>
+        <button type="button" class="nav-link" role="tab" aria-selected="false" aria-controls="tab-contact" data-tab="contact">Contact</button>
+      </nav>
 
-      <div class="version">v2.5 // 2026</div>
-    </nav>
+      <div class="version">v2.6 // 2026</div>
+    </aside>
 
     <!-- ── MAIN ─────────────────────────── -->
     <main class="main">
 
-     <!-- SUMMARY -->
-      <section id="tab-summary" class="tab-content active section-card summary-layout">
+      <!-- SUMMARY -->
+      <section id="tab-summary" class="tab-content active section-card summary-layout" role="tabpanel">
         <div class="summary-left">
           <img src="https://i.ibb.co/XfcrXPzw/Mark-Recio-Picture.jpg" class="profile" alt="Mark Anthony Recio" />
         </div>
 
         <div class="summary-right">
           <h2><span class="steel">Data &amp; Reporting</span> Analyst &amp; Operations Leader</h2>
-          <p class="sky mono">LAS VEGAS, NV &nbsp;·&nbsp; Open to Relocation</p>
+          <p class="sky mono">LAS VEGAS, NV &nbsp;&middot;&nbsp; Open to Relocation</p>
 
           <p class="muted" style="margin-top:12px;">
             Analyst and coordinator with 8 years of Las Vegas event, service, and workforce operations
@@ -60,13 +63,13 @@
 
           <div class="summary-links">
             <a href="https://www.linkedin.com/in/marecio/" target="_blank" rel="noopener noreferrer" class="btn-steel">LinkedIn</a>
-            <a href="https://markreciopro.github.io/Portfolio/" target="_blank" rel="noopener noreferrer" class="btn-steel">Portfolio</a>
+            <a href="https://markreciopro.github.io/Portfolio/" target="_blank" rel="noopener noreferrer" class="btn-teal">Portfolio</a>
           </div>
         </div>
       </section>
 
       <!-- CONTRACT & FREELANCE PORTAL -->
-      <section id="tab-contract-site" class="tab-content section-card">
+      <section id="tab-contract-site" class="tab-content section-card" role="tabpanel">
         <h2>Contract &amp; <span class="teal">Freelance Portal</span></h2>
 
         <!-- Brand Logo Banner -->
@@ -96,31 +99,34 @@
 
           <!-- MAREC Insights Core Capabilities Card -->
           <div class="marec-capabilities-card">
-            <p class="section-header">MAREC Insights Ecosystem</p>
-            <h3 style="color: var(--white); margin-bottom: 8px;">Empowering People. Elevating Performance.</h3>
-            <p class="muted" style="font-size: 0.9rem; margin-bottom: 16px;">
-              Specialized enterprise solutions designed for resort operations, hospitality analytics, staffing agencies, and growing commercial enterprises.
-            </p>
-            <ul class="marec-highlights-list">
-              <li><strong>Full-Stack Business Intelligence:</strong> Custom dashboards, Power BI, and automated ETL pipelines.</li>
-              <li><strong>Workforce Intelligence:</strong> Labor cost optimization, scheduling models, and HR analytics.</li>
-              <li><strong>Management Consulting:</strong> Strategic frameworks tailored for SMBs and operational scaling.</li>
-            </ul>
+            <div>
+              <p class="section-header">MAREC Insights Ecosystem</p>
+              <h3 class="ecosystem-title">Empowering People. Elevating Performance.</h3>
+              <p class="muted ecosystem-desc">
+                Specialized enterprise solutions designed for resort operations, hospitality analytics, staffing agencies, and growing commercial enterprises.
+              </p>
+              <ul class="marec-highlights-list">
+                <li><strong>Full-Stack Business Intelligence:</strong> Custom dashboards, Power BI, and automated ETL pipelines.</li>
+                <li><strong>Workforce Intelligence:</strong> Labor cost optimization, scheduling models, and HR analytics.</li>
+                <li><strong>Management Consulting:</strong> Strategic frameworks tailored for SMBs and operational scaling.</li>
+              </ul>
+            </div>
             <div style="margin-top: 18px;">
-              <a href="https://marec.site/" target="_blank" rel="noopener noreferrer" class="btn-teal" style="display:inline-block; text-align:center;">
+              <a href="https://marec.site/" target="_blank" rel="noopener noreferrer" class="btn-teal">
                 VISIT MAREC.SITE &rarr;
               </a>
             </div>
           </div>
         </div>
       </section>
-     <!-- EXPERIENCE -->
-      <section id="tab-experience" class="tab-content">
+
+      <!-- EXPERIENCE -->
+      <section id="tab-experience" class="tab-content" role="tabpanel">
         <h2 class="sky">Professional Experience</h2>
 
         <div class="card border-steel">
           <h3>Contract Analyst, Synergy Staffing Solutions</h3>
-          <p class="steel mono">Through MAREC Insights · Aug 2023 – Present · Las Vegas, NV</p>
+          <p class="steel mono">Through MAREC Insights &middot; Aug 2023 &ndash; Present &middot; Las Vegas, NV</p>
           <p class="muted" style="margin-top:8px;">
             Combine payroll, recruiting, and operations data into consistent reports and forecasts supporting staffing and scheduling decisions.
           </p>
@@ -135,13 +141,13 @@
 
         <div class="card border-sky">
           <h3>Operations &amp; Workforce Coordinator</h3>
-          <p class="sky mono">Bella Brite Services · Oct 2018 – Aug 2023 · Las Vegas, NV</p>
+          <p class="sky mono">Bella Brite Services &middot; Oct 2018 &ndash; Aug 2023 &middot; Las Vegas, NV</p>
           <p class="muted" style="margin-top:8px;">
             Supervised event crews, coordinated logistics, and managed day-to-day administration, scheduling, payroll, timekeeping, and client accounts.
           </p>
           <ul>
             <li>Supervised event crews, coordinated logistics, and managed day-to-day <strong>administration and client accounts</strong>.</li>
-            <li>Built Excel <strong>scheduling, payroll, timekeeping, and compliance trackers</strong> for teams of 10–50, cutting manual work.</li>
+            <li>Built Excel <strong>scheduling, payroll, timekeeping, and compliance trackers</strong> for teams of 10&ndash;50, cutting manual work.</li>
             <li>Reviewed scheduling and labor data for service and event crews; helped reduce <strong>operating expenses by 15%</strong>.</li>
             <li>Held roles as <strong>Event Staffing Supervisor, Logistics Account Manager, and Administrative Coordinator</strong>.</li>
           </ul>
@@ -150,61 +156,68 @@
         <div class="card border-indigo">
           <h3>Additional Experience</h3>
           <ul class="muted">
-            <li>Supervisor / Team Lead – Event Staffing</li>
-            <li>Trade Show Operations – Floor Manager Assistant</li>
+            <li>Supervisor / Team Lead &ndash; Event Staffing</li>
+            <li>Trade Show Operations &ndash; Floor Manager Assistant</li>
             <li>Convention Customer Service Representative</li>
-            <li>Administrative Coordinator – Staffing Operations</li>
-            <li>Account Sales Manager – Logistics Operations</li>
-            <li>Administrator – Synergy Placement Agency</li>
+            <li>Administrative Coordinator &ndash; Staffing Operations</li>
+            <li>Account Sales Manager &ndash; Logistics Operations</li>
+            <li>Administrator &ndash; Synergy Placement Agency</li>
           </ul>
         </div>
       </section>
 
       <!-- EDUCATION -->
-      <section id="tab-education" class="tab-content section-card">
+      <section id="tab-education" class="tab-content section-card" role="tabpanel">
         <h2 class="sky">Education &amp; Credentials</h2>
 
-        <ul>
-          <li><strong>MBA</strong> – Keller Graduate School of Management</li>
-          <li><strong>Graduate Certificate – Strategic Innovation &amp; Change</strong>, University of Denver</li>
-          <li><strong>B.S. Technical Management</strong> – DeVry University</li>
-        </ul>
+        <div class="grid2">
+          <div>
+            <p class="section-header">Degrees &amp; Graduate Study</p>
+            <ul>
+              <li><strong>MBA</strong> &ndash; Keller Graduate School of Management</li>
+              <li><strong>Graduate Certificate &ndash; Strategic Innovation &amp; Change</strong>, University of Denver</li>
+              <li><strong>B.S. Technical Management</strong> &ndash; DeVry University</li>
+            </ul>
+          </div>
 
-        <h3 class="sky" style="margin-top:22px; margin-bottom:10px;">Certifications</h3>
-        <ul>
-          <li>Microsoft Power BI Data Analyst Associate</li>
-                    <li>Microsoft People Analytics</li>
-          <li>Tableau Business Intelligence Analyst</li>
-          <li>IBM Data Science Professional Certificate</li>
-          <li>IBM Data Analytics</li>
-          <li>Google Data Analytics</li>
-          <li>Business Analytics – University of Illinois</li>
-          <li>HR &amp; Payroll Certification – Nevada</li>
-        </ul>
+          <div>
+            <p class="section-header">Certifications</p>
+            <ul>
+              <li>Microsoft Power BI Data Analyst Associate</li>
+              <li>Microsoft People Analytics</li>
+              <li>Tableau Business Intelligence Analyst</li>
+              <li>IBM Data Science Professional Certificate</li>
+              <li>IBM Data Analytics</li>
+              <li>Google Data Analytics</li>
+              <li>Business Analytics &ndash; University of Illinois</li>
+              <li>HR &amp; Payroll Certification &ndash; Nevada</li>
+            </ul>
+          </div>
+        </div>
 
         <div style="margin-top:20px;">
           <a href="https://markareciocareerpath.my.canva.site/education-certifications"
-             target="_blank" rel="noopener" class="btn-steel">
-            🎓 View Full Credentials
+             target="_blank" rel="noopener noreferrer" class="btn-steel">
+            View Full Credentials &rarr;
           </a>
         </div>
       </section>
 
       <!-- PROJECTS (MOBILE-FRIENDLY SHIFTBOARD STREAM) -->
-      <section id="tab-projects" class="card reveal" aria-labelledby="projects-heading">
+      <section id="tab-projects" class="tab-content card reveal" role="tabpanel" aria-labelledby="projects-heading">
         <p class="eyebrow mono" id="projects-eyebrow">FEATURED CONSULTING REPORTS &amp; CASE STUDIES</p>
         <h2 class="card-title" id="projects-heading">
           Convention, Workforce &amp; <span class="turquoise">Resort Analytics Reports</span>
         </h2>
-        <p class="body-muted description-text">
+        <p class="description-text">
           Comprehensive executive briefings and data science case studies demonstrating revenue leakage recovery, predictive workforce modeling, and luxury resort optimization.
         </p>
 
         <div class="marec-shiftboard" role="region" aria-label="Horizontal scrolling list of consulting projects">
           <div class="marec-shiftboard-head mono" aria-hidden="true">
-            <span class="marec-shiftboard-dot"></span> LIVE REPORT STREAM &amp; DEPLOYMENTS (SWIPE OR TOUCH TO BROWSE)
+            <span class="marec-shiftboard-dot"></span> LIVE REPORT STREAM &amp; DEPLOYMENTS (SWIPE OR DRAG TO BROWSE)
           </div>
-          
+
           <div class="marec-shiftboard-track">
             <div class="marec-shiftboard-list" id="projectLoopList">
 
@@ -218,13 +231,14 @@
                   A board-ready briefing re-engineering margin visibility from a -11.51% loss position to a validated $1.01M recovery plan using Python and Power BI.
                 </p>
                 <div class="embedded-deck-container">
-                  <iframe loading="lazy" 
-                    src="https://docs.google.com/viewer?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmarkreciopro%2Fmarec_insights%2Fmain%2FMAREC_Convention_Revenue_Leakage_Board_Briefing.pdf&embedded=true" 
-                    title="Convention Revenue Leakage Board Briefing PDF Viewer"></iframe>
+                  <iframe
+                    data-src="https://docs.google.com/viewer?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmarkreciopro%2Fmarec_insights%2Fmain%2FMAREC_Convention_Revenue_Leakage_Board_Briefing.pdf&embedded=true"
+                    title="Convention Revenue Leakage Board Briefing PDF Viewer"
+                    loading="lazy"></iframe>
                 </div>
                 <footer class="project-actions">
                   <a href="https://github.com/markreciopro/marec_insights/blob/main/MAREC_Convention_Revenue_Leakage_Board_Briefing.pdf"
-                     class="btn-outline" target="_blank" rel="noopener noreferrer">📄 Open Full Report</a>
+                     class="btn-outline" target="_blank" rel="noopener noreferrer">Open Full Report &rarr;</a>
                 </footer>
               </article>
 
@@ -235,16 +249,17 @@
                   <span class="proj-tag tag-analytics">PREDICTIVE HR MODEL</span>
                 </header>
                 <p class="muted">
-                  Cinematic data journey linking past performance, present validation (R² = 0.77), and 2025 forecasting to rebuild resort and convention staffing operations.
+                  Cinematic data journey linking past performance, present validation (R&sup2; = 0.77), and 2025 forecasting to rebuild resort and convention staffing operations.
                 </p>
                 <div class="embedded-deck-container">
-                  <iframe loading="lazy" 
-                    src="https://docs.google.com/viewer?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmarkreciopro%2Fmarec_insights%2Fmain%2FAFM_Workforce_Intelligence_Past_Present_Future%2520(2).pdf&embedded=true" 
-                    title="AFM Workforce Intelligence PDF Viewer"></iframe>
+                  <iframe
+                    data-src="https://docs.google.com/viewer?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmarkreciopro%2Fmarec_insights%2Fmain%2FAFM_Workforce_Intelligence_Past_Present_Future%2520(2).pdf&embedded=true"
+                    title="AFM Workforce Intelligence PDF Viewer"
+                    loading="lazy"></iframe>
                 </div>
                 <footer class="project-actions">
                   <a href="https://github.com/markreciopro/marec_insights/blob/main/AFM_Workforce_Intelligence_Past_Present_Future%20(2).pdf"
-                     class="btn-outline" target="_blank" rel="noopener noreferrer">📈 View Workforce Report</a>
+                     class="btn-outline" target="_blank" rel="noopener noreferrer">View Workforce Report &rarr;</a>
                 </footer>
               </article>
 
@@ -258,13 +273,14 @@
                   Strategic resort operations report detailing labor efficiency ratios, guest demand forecasting, and operational cost containment frameworks.
                 </p>
                 <div class="embedded-deck-container">
-                  <iframe loading="lazy" 
-                    src="https://docs.google.com/viewer?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmarkreciopro%2Fmarec_insights%2Fmain%2FMarec_Insights_Luxury_Resort_Workforce_Intelligence_Report..pdf&embedded=true" 
-                    title="Luxury Resort Workforce Intelligence Report PDF Viewer"></iframe>
+                  <iframe
+                    data-src="https://docs.google.com/viewer?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmarkreciopro%2Fmarec_insights%2Fmain%2FMarec_Insights_Luxury_Resort_Workforce_Intelligence_Report..pdf&embedded=true"
+                    title="Luxury Resort Workforce Intelligence Report PDF Viewer"
+                    loading="lazy"></iframe>
                 </div>
                 <footer class="project-actions">
                   <a href="https://github.com/markreciopro/marec_insights/blob/main/Marec_Insights_Luxury_Resort_Workforce_Intelligence_Report..pdf"
-                     class="btn-outline" target="_blank" rel="noopener noreferrer">🏝️ Open Resort Report</a>
+                     class="btn-outline" target="_blank" rel="noopener noreferrer">Open Resort Report &rarr;</a>
                 </footer>
               </article>
 
@@ -273,71 +289,77 @@
         </div>
       </section>
 
-    <!-- RESUME -->
-      <section id="tab-resume" class="tab-content section-card resume-fade-in">
+      <!-- RESUME (ZERO AUTO-DOWNLOAD; LOADS ONLY WHEN TAB IS VIEWED) -->
+      <section id="tab-resume" class="tab-content section-card resume-fade-in" role="tabpanel">
         <div class="resume-header-row">
           <div>
             <h2 class="sky" style="margin-bottom:4px;">Resume</h2>
             <p class="muted" style="font-size:0.92rem;">
-              Mark Anthony Recio, MBA &nbsp;·&nbsp; HR &amp; Payroll Coordinator | Data &amp; Reporting Analyst | Operations &amp; Leadership
+              Mark Anthony Recio, MBA &nbsp;&middot;&nbsp; HR &amp; Payroll Coordinator | Data &amp; Reporting Analyst | Operations &amp; Leadership
             </p>
           </div>
 
           <div class="resume-top-actions">
-            <a href="https://raw.githubusercontent.com/markreciopro/Portfolio/main/Mark_Recio_Resume_Universal_Teal.pdf"
+            <a href="https://github.com/markreciopro/Portfolio/blob/main/Mark_Recio_Resume_Universal_Teal.pdf"
                target="_blank" rel="noopener noreferrer" class="btn-steel">
-              Open Full PDF
+              View on GitHub
             </a>
             <a href="https://raw.githubusercontent.com/markreciopro/Portfolio/main/Mark_Recio_Resume_Universal_Teal.pdf"
-               download="Mark_Recio_Resume.pdf" class="btn-teal">
-              Download PDF
+               target="_blank" rel="noopener noreferrer" class="btn-teal">
+              Open Full PDF
             </a>
           </div>
         </div>
 
-        <!-- Inline PDF Viewer with Cross-Browser Fallback -->
+        <!-- Inline PDF Viewer (Deferred until Resume tab is selected — no auto-download) -->
         <div class="resume-viewer-shell">
-          <object
-            data="https://raw.githubusercontent.com/markreciopro/Portfolio/main/Mark_Recio_Resume_Universal_Teal.pdf#view=FitH&toolbar=1"
-            type="application/pdf"
+          <iframe
+            id="resumeViewerFrame"
+            data-src="https://docs.google.com/gview?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmarkreciopro%2FPortfolio%2Fmain%2FMark_Recio_Resume_Universal_Teal.pdf&embedded=true"
             class="resume-frame"
-            aria-label="Mark Anthony Recio Resume PDF"
-          >
-            <iframe
-              src="https://docs.google.com/gview?url=https://raw.githubusercontent.com/markreciopro/Portfolio/main/Mark_Recio_Resume_Universal_Teal.pdf&embedded=true"
-              class="resume-frame"
-              title="Mark Anthony Recio — Resume"
-              loading="lazy"
-            >
-              <p class="muted" style="padding:24px; text-align:center;">
-                Inline PDF preview is unavailable in this browser.
-                <a href="https://raw.githubusercontent.com/markreciopro/Portfolio/main/Mark_Recio_Resume_Universal_Teal.pdf" target="_blank" rel="noopener noreferrer" class="sky">
-                  Click here to open the resume PDF.
-                </a>
-              </p>
-            </iframe>
-          </object>
+            title="Mark Anthony Recio — Resume"
+            loading="lazy"
+          ></iframe>
         </div>
       </section>
 
       <!-- CONTACT -->
-      <section id="tab-contact" class="tab-content section-card">
+      <section id="tab-contact" class="tab-content section-card" role="tabpanel">
         <h2 class="sky">Contact Information</h2>
 
-        <p style="margin-bottom:6px;"><span class="dim mono">Name &nbsp;&nbsp;</span> <strong>Mark A. Recio</strong></p>
-        <p style="margin-bottom:6px;"><span class="dim mono"> Marec Insight Phone </span> <span class="silver">(702) 763-2573</span></p>
-        <p style="margin-bottom:6px;"><span class="dim mono"> Mobile Phone </span> <span class="silver">(702) 695-8470</span></p>
-        <p style="margin-bottom:20px;"><span class="dim mono">Email &nbsp;</span>
-          <a href="mailto:mark.recio.pro@gmail.com" class="steel">mark.recio.pro@gmail.com</a>
-        </p>
-        <p style="margin-bottom:20px;"><span class="dim mono">Company Email &nbsp;</span>
-          <a href="mailto:mark.recio@marec.site" class="steel">mark.recio@marec.site</a>
-        </p>
+        <div class="contact-grid">
+          <div class="contact-item">
+            <span class="dim mono">Name</span>
+            <strong>Mark A. Recio, MBA</strong>
+          </div>
+          <div class="contact-item">
+            <span class="dim mono">Mobile Phone (Direct)</span>
+            <a href="tel:+17026958470" class="silver">(702) 695-8470</a>
+          </div>
+          <div class="contact-item">
+            <span class="dim mono">MAREC Insights Phone</span>
+            <a href="tel:+17027632573" class="silver">(702) 763-2573</a>
+          </div>
+          <div class="contact-item">
+            <span class="dim mono">Company Email</span>
+            <a href="mailto:mark.recio@marec.site" class="steel">mark.recio@marec.site</a>
+          </div>
+          <div class="contact-item">
+            <span class="dim mono">Personal / Career Email</span>
+            <a href="mailto:mark.recio.pro@gmail.com" class="steel">mark.recio.pro@gmail.com</a>
+          </div>
+        </div>
 
-        <a href="https://www.linkedin.com/in/mark-anthony-recio/"
-           target="_blank" rel="noopener" class="btn-steel">
-          LinkedIn
-        </a>
+        <div class="summary-links" style="margin-top:22px;">
+          <a href="https://www.linkedin.com/in/marecio/"
+             target="_blank" rel="noopener noreferrer" class="btn-steel">
+            LinkedIn
+          </a>
+          <a href="https://marec.site/"
+             target="_blank" rel="noopener noreferrer" class="btn-teal">
+            MAREC Insights
+          </a>
+        </div>
       </section>
 
     </main>
