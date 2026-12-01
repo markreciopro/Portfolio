@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=2" />
 </head>
 <body>
   <div class="app">
@@ -203,14 +203,14 @@
         </div>
       </section>
 
-      <!-- PROJECTS (MOBILE-FRIENDLY SHIFTBOARD STREAM) -->
-      <section id="tab-projects" class="tab-content card reveal" role="tabpanel" aria-labelledby="projects-heading">
+      <!-- PROJECTS (VIEW-ONLY REPORT STREAM) -->
+      <section id="tab-projects" class="tab-content card" role="tabpanel" aria-labelledby="projects-heading">
         <p class="eyebrow mono" id="projects-eyebrow">FEATURED CONSULTING REPORTS &amp; CASE STUDIES</p>
         <h2 class="card-title" id="projects-heading">
           Convention, Workforce &amp; <span class="turquoise">Resort Analytics Reports</span>
         </h2>
         <p class="description-text">
-          Comprehensive executive briefings and data science case studies demonstrating revenue leakage recovery, predictive workforce modeling, and luxury resort optimization.
+          Comprehensive executive briefings and analytics case studies demonstrating revenue leakage recovery, predictive workforce modeling, and luxury resort optimization. Every report opens right here on the page for viewing.
         </p>
 
         <div class="marec-shiftboard" role="region" aria-label="Horizontal scrolling list of consulting projects">
@@ -218,69 +218,54 @@
             <span class="marec-shiftboard-dot"></span> LIVE REPORT STREAM &amp; DEPLOYMENTS (SWIPE OR DRAG TO BROWSE)
           </div>
 
-          <div class="marec-shiftboard-track">
+          <div class="marec-shiftboard-track" id="projectTrack" tabindex="0" aria-label="Project reports, scroll horizontally">
             <div class="marec-shiftboard-list" id="projectLoopList">
 
-              <!-- 1. CONVENTION REVENUE LEAKAGE -->
-              <article class="proj-card border-gold">
+              <article class="proj-card border-gold" data-pdf="https://raw.githubusercontent.com/markreciopro/marec_insights/main/MAREC_Convention_Revenue_Leakage_Board_Briefing.pdf" data-pdf-fallback="https://marec.site/MAREC_Convention_Revenue_Leakage_Board_Briefing.pdf" data-title="Convention Revenue Leakage Intelligence System">
                 <header class="proj-header">
                   <h3 class="mono">Convention Revenue Leakage Intelligence System</h3>
                   <span class="proj-tag tag-featured">BOARD BRIEFING</span>
                 </header>
-                <p class="muted">
-                  A board-ready briefing re-engineering margin visibility from a -11.51% loss position to a validated $1.01M recovery plan using Python and Power BI.
-                </p>
-                <div class="embedded-deck-container">
-                  <iframe
-                    data-src="https://docs.google.com/viewer?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmarkreciopro%2Fmarec_insights%2Fmain%2FMAREC_Convention_Revenue_Leakage_Board_Briefing.pdf&embedded=true"
-                    title="Convention Revenue Leakage Board Briefing PDF Viewer"
-                    loading="lazy"></iframe>
-                </div>
+                <p class="muted">A board-ready briefing re-engineering margin visibility from a -11.51% loss position to a validated $1.01M recovery plan using Python and Power BI.</p>
+                <button type="button" class="deck-preview" data-open-report aria-label="View full report: Convention Revenue Leakage Intelligence System">
+                  <span class="deck-status" role="status">Loading preview&hellip;</span>
+                  <canvas aria-hidden="true"></canvas>
+                  <span class="deck-cta" aria-hidden="true">View report</span>
+                </button>
                 <footer class="project-actions">
-                  <a href="https://github.com/markreciopro/marec_insights/blob/main/MAREC_Convention_Revenue_Leakage_Board_Briefing.pdf"
-                     class="btn-outline" target="_blank" rel="noopener noreferrer">Open Full Report &rarr;</a>
+                  <button type="button" class="btn-outline" data-open-report>View full report &rarr;</button>
                 </footer>
               </article>
 
-              <!-- 2. AFM WORKFORCE INTELLIGENCE -->
-              <article class="proj-card border-teal">
+              <article class="proj-card border-teal" data-pdf="https://raw.githubusercontent.com/markreciopro/marec_insights/main/AFM_Workforce_Intelligence_Past_Present_Future%20(2).pdf" data-pdf-fallback="https://marec.site/AFM_Workforce_Intelligence_Past_Present_Future%20(2).pdf" data-title="AFM Workforce Intelligence Framework">
                 <header class="proj-header">
                   <h3 class="mono">AFM Workforce Intelligence Framework</h3>
                   <span class="proj-tag tag-analytics">PREDICTIVE HR MODEL</span>
                 </header>
-                <p class="muted">
-                  Cinematic data journey linking past performance, present validation (R&sup2; = 0.77), and 2025 forecasting to rebuild resort and convention staffing operations.
-                </p>
-                <div class="embedded-deck-container">
-                  <iframe
-                    data-src="https://docs.google.com/viewer?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmarkreciopro%2Fmarec_insights%2Fmain%2FAFM_Workforce_Intelligence_Past_Present_Future%2520(2).pdf&embedded=true"
-                    title="AFM Workforce Intelligence PDF Viewer"
-                    loading="lazy"></iframe>
-                </div>
+                <p class="muted">Cinematic data journey linking past performance, present validation (R&sup2; = 0.77), and 2025 forecasting to rebuild resort and convention staffing operations.</p>
+                <button type="button" class="deck-preview" data-open-report aria-label="View full report: AFM Workforce Intelligence Framework">
+                  <span class="deck-status" role="status">Loading preview&hellip;</span>
+                  <canvas aria-hidden="true"></canvas>
+                  <span class="deck-cta" aria-hidden="true">View report</span>
+                </button>
                 <footer class="project-actions">
-                  <a href="https://github.com/markreciopro/marec_insights/blob/main/AFM_Workforce_Intelligence_Past_Present_Future%20(2).pdf"
-                     class="btn-outline" target="_blank" rel="noopener noreferrer">View Workforce Report &rarr;</a>
+                  <button type="button" class="btn-outline" data-open-report>View workforce report &rarr;</button>
                 </footer>
               </article>
 
-              <!-- 3. LUXURY RESORT WORKFORCE INTELLIGENCE REPORT -->
-              <article class="proj-card border-sky">
+              <article class="proj-card border-sky" data-pdf="https://raw.githubusercontent.com/markreciopro/marec_insights/main/Marec_Insights_Luxury_Resort_Workforce_Intelligence_Report..pdf" data-pdf-fallback="https://marec.site/Marec_Insights_Luxury_Resort_Workforce_Intelligence_Report..pdf" data-title="Luxury Resort Workforce Intelligence Report">
                 <header class="proj-header">
                   <h3 class="mono">Luxury Resort Workforce Intelligence Report</h3>
                   <span class="proj-tag tag-analytics">RESORT OPERATIONS</span>
                 </header>
-                <p class="muted">
-                  Strategic resort operations report detailing labor efficiency ratios, guest demand forecasting, and operational cost containment frameworks.
-                </p>
-                <div class="embedded-deck-container">
-                  <iframe
-                    data-src="https://docs.google.com/viewer?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmarkreciopro%2Fmarec_insights%2Fmain%2FMarec_Insights_Luxury_Resort_Workforce_Intelligence_Report..pdf&embedded=true"
-                    title="Luxury Resort Workforce Intelligence Report PDF Viewer"
-                    loading="lazy"></iframe>
-                </div>
+                <p class="muted">Strategic resort operations report detailing labor efficiency ratios, guest demand forecasting, and operational cost containment frameworks.</p>
+                <button type="button" class="deck-preview" data-open-report aria-label="View full report: Luxury Resort Workforce Intelligence Report">
+                  <span class="deck-status" role="status">Loading preview&hellip;</span>
+                  <canvas aria-hidden="true"></canvas>
+                  <span class="deck-cta" aria-hidden="true">View report</span>
+                </button>
                 <footer class="project-actions">
-                  <a href="https://github.com/markreciopro/marec_insights/blob/main/Marec_Insights_Luxury_Resort_Workforce_Intelligence_Report..pdf"
-                     class="btn-outline" target="_blank" rel="noopener noreferrer">Open Resort Report &rarr;</a>
+                  <button type="button" class="btn-outline" data-open-report>View resort report &rarr;</button>
                 </footer>
               </article>
 
@@ -361,6 +346,21 @@
     </main>
   </div>
 
-  <script src="script.js"></script>
+  <!-- Report viewer (body level so it always covers the full screen) -->
+  <div class="report-modal" id="reportModal" hidden role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+    <div class="report-modal-panel">
+      <div class="report-modal-bar">
+        <h3 class="mono" id="reportModalTitle">Report</h3>
+        <span class="report-modal-page mono" id="reportModalPage" aria-live="polite"></span>
+        <button type="button" class="report-modal-close" id="reportModalClose" aria-label="Close report viewer">&times;</button>
+      </div>
+      <div class="report-modal-body" id="reportModalBody" tabindex="0">
+        <p class="report-modal-msg" id="reportModalMsg" role="status"></p>
+        <div class="report-pages" id="reportPages"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js?v=2"></script>
 </body>
 </html>
