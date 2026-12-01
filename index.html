@@ -203,7 +203,7 @@
         </div>
       </section>
 
-      <!-- PROJECTS (MOBILE-FRIENDLY SHIFTBOARD STREAM) -->
+    <!-- PROJECTS (MOBILE-FRIENDLY SHIFTBOARD STREAM — IN-PAGE PREVIEW ONLY) -->
       <section id="tab-projects" class="tab-content card reveal" role="tabpanel" aria-labelledby="projects-heading">
         <p class="eyebrow mono" id="projects-eyebrow">FEATURED CONSULTING REPORTS &amp; CASE STUDIES</p>
         <h2 class="card-title" id="projects-heading">
@@ -237,8 +237,12 @@
                     loading="lazy"></iframe>
                 </div>
                 <footer class="project-actions">
-                  <a href="https://github.com/markreciopro/marec_insights/blob/main/MAREC_Convention_Revenue_Leakage_Board_Briefing.pdf"
-                     class="btn-outline" target="_blank" rel="noopener noreferrer">Open Full Report &rarr;</a>
+                  <button type="button"
+                          class="btn-outline"
+                          data-preview-title="Convention Revenue Leakage Intelligence System"
+                          data-preview-src="https://docs.google.com/viewer?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmarkreciopro%2Fmarec_insights%2Fmain%2FMAREC_Convention_Revenue_Leakage_Board_Briefing.pdf&embedded=true">
+                    Preview Report
+                  </button>
                 </footer>
               </article>
 
@@ -258,8 +262,12 @@
                     loading="lazy"></iframe>
                 </div>
                 <footer class="project-actions">
-                  <a href="https://github.com/markreciopro/marec_insights/blob/main/AFM_Workforce_Intelligence_Past_Present_Future%20(2).pdf"
-                     class="btn-outline" target="_blank" rel="noopener noreferrer">View Workforce Report &rarr;</a>
+                  <button type="button"
+                          class="btn-outline"
+                          data-preview-title="AFM Workforce Intelligence Framework"
+                          data-preview-src="https://docs.google.com/viewer?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmarkreciopro%2Fmarec_insights%2Fmain%2FAFM_Workforce_Intelligence_Past_Present_Future%2520(2).pdf&embedded=true">
+                    Preview Workforce Report
+                  </button>
                 </footer>
               </article>
 
@@ -279,16 +287,35 @@
                     loading="lazy"></iframe>
                 </div>
                 <footer class="project-actions">
-                  <a href="https://github.com/markreciopro/marec_insights/blob/main/Marec_Insights_Luxury_Resort_Workforce_Intelligence_Report..pdf"
-                     class="btn-outline" target="_blank" rel="noopener noreferrer">Open Resort Report &rarr;</a>
+                  <button type="button"
+                          class="btn-outline"
+                          data-preview-title="Luxury Resort Workforce Intelligence Report"
+                          data-preview-src="https://docs.google.com/viewer?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmarkreciopro%2Fmarec_insights%2Fmain%2FMarec_Insights_Luxury_Resort_Workforce_Intelligence_Report..pdf&embedded=true">
+                    Preview Resort Report
+                  </button>
                 </footer>
               </article>
 
             </div>
           </div>
         </div>
-      </section>
 
+        <!-- In-Page Report Preview Modal -->
+        <div id="reportPreviewModal" class="report-modal" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle" hidden>
+          <div class="report-modal-backdrop" id="reportModalBackdrop"></div>
+          <div class="report-modal-card">
+            <header class="report-modal-head">
+              <h3 id="reportModalTitle" class="mono">Report Preview</h3>
+              <div class="report-modal-actions">
+                <button type="button" id="reportModalClose" class="btn-teal">Close</button>
+              </div>
+            </header>
+            <div class="report-modal-body">
+              <iframe id="reportModalFrame" title="Expanded Report Preview" loading="lazy"></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
      <!-- RESUME (ZERO AUTO-DOWNLOAD; LOADS ONLY WHEN TAB IS VIEWED) -->
       <section id="tab-resume" class="tab-content section-card resume-fade-in" role="tabpanel">
         <div class="resume-header-row">
