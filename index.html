@@ -4,94 +4,85 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mark Anthony Recio | Portfolio</title>
-  <meta name="description" content="Data & Business Analytics, Workforce Intelligence, and Management Consulting portfolio by Mark Anthony Recio." />
+  <meta name="description" content="Mark Anthony Recio — Data Science & Business Analytics & Management Consulting Portfolio." />
   <link rel="stylesheet" href="./style.css?v=2.5" />
 </head>
 <body>
   <div class="portfolio-shell">
     <!-- Left Sidebar -->
-    <aside class="sidebar" aria-label="Portfolio Navigation">
-      <div class="sidebar-top">
-        <div class="identity">
-          <h1 class="author-name">Mark Anthony Recio</h1>
-          <p class="author-role">DATA &amp; BUSINESS ANALYTICS &amp; MANAGEMENT CONSULTING</p>
-        </div>
-
-        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="sideNav">
-          Menu
-        </button>
-
-        <nav class="side-nav" id="sideNav">
-          <a href="#summary" class="nav-link active" data-section="summary">Summary</a>
-          <a href="#contract-website" class="nav-link" data-section="contract-website">Contract Website</a>
-          <a href="#experience" class="nav-link" data-section="experience">Experience</a>
-          <a href="#education" class="nav-link" data-section="education">Education</a>
-          <a href="#projects" class="nav-link" data-section="projects">Projects</a>
-          <a href="#resume" class="nav-link" data-section="resume">Resume</a>
-          <a href="#contact" class="nav-link" data-section="contact">Contact</a>
-        </nav>
+    <aside class="sidebar" aria-label="Primary Portfolio Navigation">
+      <div class="sidebar-header">
+        <!-- Keep your professional picture here -->
+        <img
+          src="./assets/profile.jpg"
+          alt="Mark Anthony Recio"
+          class="profile-avatar"
+        />
+        <h1 class="sidebar-title">Mark Anthony Recio</h1>
+        <p class="sidebar-subtitle">DATA SCIENCE &amp; BUSINESS ANALYTICS &amp; MANAGEMENT CONSULTING</p>
       </div>
 
+      <nav class="sidebar-nav">
+        <a href="#summary" class="nav-link active">Summary</a>
+        <a href="#contract-website" class="nav-link">Contract Website</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#resume" class="nav-link">Resume</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
       <div class="sidebar-footer">
-        <span>v2.5 // <span id="footerYear">2026</span></span>
+        <span>v2.5 // 2026</span>
       </div>
     </aside>
 
-    <!-- Main Content Column -->
-    <main class="main-content" id="top">
+    <!-- Main Content Area -->
+    <main class="main-content">
       <!-- Summary -->
-      <section id="summary" class="content-section">
-        <div class="section-header">
-          <span class="section-kicker">01 // OVERVIEW</span>
-          <h2>Summary</h2>
-        </div>
-        <div class="panel">
-          <p class="lead-text">
-            Data and Business Analyst and Founder of <strong>MAREC Insights</strong> with an MBA, Graduate Certificate in Strategic Innovation &amp; Change, and Microsoft Power BI Data Analyst Associate (PL-300) credential. Bilingual in English and Spanish with experience across workforce optimization, hospitality and revenue analytics, SQL/Python/R modeling, and web solutions for small and mid-sized businesses.
-          </p>
-          <div class="metric-row">
-            <div class="metric-box">
-              <span class="metric-value">15%</span>
-              <span class="metric-label">Labor Cost Reduction</span>
-            </div>
-            <div class="metric-box">
-              <span class="metric-value">50+</span>
-              <span class="metric-label">Staff Scheduled</span>
-            </div>
-            <div class="metric-box">
-              <span class="metric-value">EN / ES</span>
-              <span class="metric-label">Fluent Bilingual</span>
-            </div>
-          </div>
-        </div>
+      <section id="summary" class="portfolio-section">
+        <p class="section-label">Overview</p>
+        <h2>Summary</h2>
+        <p class="lead-text">
+          Data and Business Analyst and Founder of MAREC Insights with an MBA, Graduate Certificate in Strategic Innovation &amp; Change, and Microsoft Power BI Data Analyst Associate (PL-300) credential. Experienced in workforce intelligence, revenue analytics, SQL/Python/R workflows, and practical web solutions.
+        </p>
       </section>
 
-      <!-- Contract Website (Updated Logo Sizing & Layout Only) -->
-      <section id="contract-website" class="content-section">
-        <div class="section-header">
-          <span class="section-kicker">02 // CONTRACT WEB ENGINEERING</span>
-          <h2>Contract Website</h2>
-        </div>
-        <div class="panel contract-card">
+      <!-- Contract Website (Updated & Logo Sized Cleanly) -->
+      <section id="contract-website" class="portfolio-section">
+        <p class="section-label">Client Web Work</p>
+        <h2>Contract Website</h2>
+
+        <div class="contract-card">
           <div class="contract-logo-frame">
             <img
               src="./assets/marec-insights-logo.png"
               alt="MAREC Insights Logo"
               class="contract-logo"
-              loading="lazy"
             />
           </div>
+
           <div class="contract-body">
-            <h3>MAREC Insights &amp; SMB Contract Web Builds</h3>
+            <h3>MAREC Insights &amp; SMB Contract Web Solutions</h3>
             <p>
-              Designed and built responsive web properties, service showcases, and interactive analytical tools for small and mid-sized businesses—focused on clear hierarchy, fast loading, mobile usability, and practical operational workflows.
+              Responsive web presence and analytics consulting showcase designed for small and mid-sized businesses and hospitality operators—focused on clear value messaging, fast loading, and practical operational tools.
             </p>
             <div class="action-row">
-              <a href="https://marec.site" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <a
+                href="https://marec.site"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-teal"
+              >
                 Visit MAREC Insights
               </a>
-              <a href="#contact" class="btn btn-secondary">
-                Inquire About Web Work
+              <a
+                href="https://lvsynergy.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-ghost"
+              >
+                Contract Build Example
               </a>
             </div>
           </div>
@@ -99,121 +90,58 @@
       </section>
 
       <!-- Experience -->
-      <section id="experience" class="content-section">
-        <div class="section-header">
-          <span class="section-kicker">03 // EXPERIENCE</span>
-          <h2>Experience</h2>
+      <section id="experience" class="portfolio-section">
+        <p class="section-label">Career History</p>
+        <h2>Experience</h2>
+        <div class="info-card">
+          <h3>Founder &amp; Principal Consultant — MAREC Insights</h3>
+          <p class="meta-line">Hospitality Analytics, Workforce Intelligence &amp; Web Consulting</p>
+          <p>
+            Deliver workforce scheduling and labor efficiency insights, revenue diagnostics, data cleaning pipelines, and production web pages for small and mid-sized businesses.
+          </p>
         </div>
-        <div class="stack-list">
-          <article class="panel">
-            <div class="item-head">
-              <h3>Founder &amp; Principal Consultant — MAREC Insights</h3>
-              <span class="item-meta">Independent Consultancy</span>
-            </div>
-            <p>
-              Develop workforce intelligence frameworks, revenue and labor analytics models, training manuscripts, and interactive web applications tailored for small and mid-sized businesses and hospitality operators.
-            </p>
-          </article>
-
-          <article class="panel">
-            <div class="item-head">
-              <h3>Workforce Analytics, Recruiting &amp; Event Operations</h3>
-              <span class="item-meta">Contract &amp; Staffing Assignments</span>
-            </div>
-            <p>
-              Executed recruiting coordination, workforce analytics support, and on-site event and floor operations across staffing and industry event engagements.
-            </p>
-          </article>
-
-          <article class="panel">
-            <div class="item-head">
-              <h3>Operations &amp; Workforce Analyst — Bella Brite Services</h3>
-              <span class="item-meta">Oct 2018 – Aug 2023 &bull; Las Vegas, NV</span>
-            </div>
-            <p>
-              Managed workforce scheduling for more than 50 employees and reduced operational labor expenses by 15% through structured scheduling and labor cost controls.
-            </p>
-          </article>
+        <div class="info-card">
+          <h3>Operations &amp; Workforce Analyst — Bella Brite Services</h3>
+          <p class="meta-line">Oct 2018 – Aug 2023 &bull; Las Vegas, NV</p>
+          <p>
+            Managed scheduling operations for 50+ staff and reduced operational labor expenses by 15% through structured workforce planning.
+          </p>
         </div>
       </section>
 
       <!-- Education -->
-      <section id="education" class="content-section">
-        <div class="section-header">
-          <span class="section-kicker">04 // ACADEMIC &amp; TECHNICAL CREDENTIALS</span>
-          <h2>Education</h2>
-        </div>
-        <div class="grid-two">
-          <article class="panel">
-            <h3>Master of Business Administration (MBA)</h3>
-            <p class="item-sub">Keller Graduate School of Management</p>
-            <p>Graduate training in business strategy, financial and operational analysis, and organizational leadership.</p>
-          </article>
-
-          <article class="panel">
-            <h3>Graduate Certificate in Strategic Innovation &amp; Change</h3>
-            <p class="item-sub">University of Denver</p>
-            <p>Focused on leading operational transformation, innovation workflows, and data-informed decision-making.</p>
-          </article>
-
-          <article class="panel">
-            <h3>Bachelor of Science in Technical Management</h3>
-            <p class="item-sub">DeVry University</p>
-            <p>Foundation in technical systems, process management, and applied business operations.</p>
-          </article>
-
-          <article class="panel">
-            <h3>Analytics &amp; HR Certifications</h3>
-            <p class="item-sub">Power BI PL-300, IBM, Google, Tableau &amp; HR Analytics</p>
-            <p>Certified in Microsoft Power BI Data Analyst Associate (PL-300), IBM Data Science, Google Data Analytics, Tableau BI, and HR/Business Analytics.</p>
-          </article>
+      <section id="education" class="portfolio-section">
+        <p class="section-label">Academic &amp; Technical Credentials</p>
+        <h2>Education</h2>
+        <div class="info-card">
+          <h3>MBA — Keller Graduate School of Management</h3>
+          <p>
+            Includes a Graduate Certificate in Strategic Innovation &amp; Change (University of Denver) and industry credentials including Microsoft Power BI Data Analyst Associate (PL-300).
+          </p>
         </div>
       </section>
 
       <!-- Projects -->
-      <section id="projects" class="content-section">
-        <div class="section-header">
-          <span class="section-kicker">05 // SELECTED WORK</span>
-          <h2>Projects</h2>
-        </div>
-        <div class="grid-two">
-          <article class="panel">
-            <h3>Marec Insights Studio</h3>
-            <p>Automated six-step data cleaning, validation, and pseudonymization pipeline built for reliable analytics workflows.</p>
-            <a href="#contact" class="inline-link">Request Demo Details &rarr;</a>
-          </article>
-
-          <article class="panel">
-            <h3>Convention Revenue Leakage &amp; Resort Scenarios</h3>
-            <p>Illustrative hospitality and convention analytics scenarios examining group block leakage, yield, and resort workforce efficiency.</p>
-            <a href="#contact" class="inline-link">Request Briefing Info &rarr;</a>
-          </article>
-
-          <article class="panel">
-            <h3>Workforce Intelligence Reports</h3>
-            <p>Analytical reports and benchmarking frameworks evaluating labor allocation, staffing dynamics, and operational performance.</p>
-            <a href="#contact" class="inline-link">Inquire About Reports &rarr;</a>
-          </article>
-
-          <article class="panel">
-            <h3>Hospitality Analytics Training &amp; Prep Apps</h3>
-            <p>Structured training curricula and interactive preparation tools supporting revenue, workforce, and certification study.</p>
-            <a href="#contact" class="inline-link">Learn More &rarr;</a>
-          </article>
+      <section id="projects" class="portfolio-section">
+        <p class="section-label">Selected Work</p>
+        <h2>Projects</h2>
+        <div class="info-card">
+          <h3>Analytics, Workforce &amp; Digital Twin Projects</h3>
+          <p>
+            Workforce intelligence reports, convention revenue leakage briefings, Marec Insights Studio data cleaning pipeline, and interactive analytical apps.
+          </p>
         </div>
       </section>
 
-      <!-- Resume (Updated GitHub URL, No Auto-Download) -->
-      <section id="resume" class="content-section">
-        <div class="section-header">
-          <span class="section-kicker">06 // CURRICULUM VITAE</span>
-          <h2>Resume</h2>
-        </div>
-        <div class="panel resume-panel">
-          <div class="resume-copy">
-            <h3>Mark Anthony Recio — Resume (PDF)</h3>
+      <!-- Resume (Updated to GitHub PDF — No Auto-Download) -->
+      <section id="resume" class="portfolio-section">
+        <p class="section-label">Curriculum Vitae</p>
+        <h2>Resume</h2>
+        <div class="info-card resume-box">
+          <div>
+            <h3>Mark_Recio_Resume_Universal_Teal.pdf</h3>
             <p>
-              Review the full resume directly on GitHub or open the PDF in a new browser tab. No files download automatically when visiting this page.
+              Opens in a new tab on click. Nothing is downloaded automatically when visiting this portfolio.
             </p>
           </div>
           <div class="action-row">
@@ -221,7 +149,7 @@
               href="https://github.com/markreciopro/Portfolio/blob/main/Mark_Recio_Resume_Universal_Teal.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn btn-primary"
+              class="btn btn-teal"
             >
               Open Resume on GitHub
             </a>
@@ -229,28 +157,23 @@
               href="https://raw.githubusercontent.com/markreciopro/Portfolio/main/Mark_Recio_Resume_Universal_Teal.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn btn-secondary"
+              class="btn btn-ghost"
             >
-              View PDF in Tab
+              Direct PDF View
             </a>
           </div>
         </div>
       </section>
 
       <!-- Contact -->
-      <section id="contact" class="content-section">
-        <div class="section-header">
-          <span class="section-kicker">07 // DIRECT CONNECTION</span>
-          <h2>Contact</h2>
-        </div>
-        <div class="panel contact-panel">
+      <section id="contact" class="portfolio-section">
+        <p class="section-label">Direct Outreach</p>
+        <h2>Contact</h2>
+        <div class="info-card">
           <p>
-            Reach out for Data &amp; Business Analyst opportunities, workforce and hospitality analytics consulting, or contract web builds.
+            Email: <a href="mailto:mark.recio@marec.site" class="inline-link">mark.recio@marec.site</a> &bull;
+            Phone: <a href="tel:+17026958470" class="inline-link">(702) 695-8470</a>
           </p>
-          <div class="action-row">
-            <a href="mailto:mark.recio@marec.site" class="btn btn-primary">mark.recio@marec.site</a>
-            <a href="tel:+17026958470" class="btn btn-secondary">(702) 695-8470</a>
-          </div>
         </div>
       </section>
     </main>
