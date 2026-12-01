@@ -1,43 +1,30 @@
 (() => {
-  const initPortfolio = () => {
-    const yearEl = document.getElementById("footerYear");
-    if (yearEl) {
-      yearEl.textContent = String(new Date().getFullYear());
-    }
-
-    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
-    const sideNav = document.getElementById("sideNav");
-    const navLinks = Array.from(document.querySelectorAll(".side-nav .nav-link"));
+  const initPortfolioNav = () => {
+    const navLinks = Array.from(document.querySelectorAll(".sidebar-nav .nav-link"));
     const sections = navLinks
-      .map((link) => document.getElementById(link.dataset.section || ""))
-      .filter((sec) => sec !== null);
+      .map((link) => {
+        const id = link.getAttribute("href")?.replace("#", "");
+        return id ? document.getElementById(id) : null;
+      })
+      .filter(Boolean);
 
-    const setActiveLink = (sectionId) => {
+    if (!navLinks.length || !sections.length) return;
+
+    const setActiveLink = (id) => {
       navLinks.forEach((link) => {
-        link.classList.toggle("active", link.dataset.section === sectionId);
+        const isMatch = link.getAttribute("href") === `#${id}`;
+        link.classList.toggle("active", isMatch);
       });
     };
 
-    if (mobileMenuBtn && sideNav) {
-      mobileMenuBtn.addEventListener("click", () => {
-        const isOpen = sideNav.classList.toggle("open");
-        mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
-      });
-    }
-
     navLinks.forEach((link) => {
       link.addEventListener("click", () => {
-        if (link.dataset.section) {
-          setActiveLink(link.dataset.section);
-        }
-        if (sideNav && mobileMenuBtn && sideNav.classList.contains("open")) {
-          sideNav.classList.remove("open");
-          mobileMenuBtn.setAttribute("aria-expanded", "false");
-        }
+        const id = link.getAttribute("href")?.replace("#", "");
+        if (id) setActiveLink(id);
       });
     });
 
-    if ("IntersectionObserver" in window && sections.length > 0) {
+    if ("IntersectionObserver" in window) {
       const observer = new IntersectionObserver(
         (entries) => {
           const visible = entries
@@ -49,18 +36,18 @@
           }
         },
         {
-          rootMargin: "-15% 0px -70% 0px",
-          threshold: 0.01
+          rootMargin: "-15% 0px -65% 0px",
+          threshold: 0.05,
         }
       );
 
-      sections.forEach((sec) => observer.observe(sec));
+      sections.forEach((section) => observer.observe(section));
     }
   };
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initPortfolio);
+    document.addEventListener("DOMContentLoaded", initPortfolioNav);
   } else {
-    initPortfolio();
+    initPortfolioNav();
   }
 })();
