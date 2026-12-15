@@ -429,6 +429,21 @@ strong { color: var(--white); }
   object-fit: cover;
   border: 2px solid var(--steel);
   box-shadow: 0 0 0 6px rgba(74,138,181,0.12), 0 8px 32px rgba(0,0,0,0.5);
+
+  /* fade-in: hidden until the image has loaded (script.js adds .is-visible) */
+  opacity: 0;
+  transform: scale(0.94);
+  filter: blur(6px);
+  will-change: opacity, transform, filter;
+}
+
+.profile.is-visible {
+  animation: profileFadeIn 1.2s cubic-bezier(0.22, 0.61, 0.36, 1) 0.15s both;
+}
+
+@keyframes profileFadeIn {
+  from { opacity: 0; transform: scale(0.94); filter: blur(6px); }
+  to   { opacity: 1; transform: scale(1);    filter: blur(0); }
 }
 
 .summary-right h2 {
@@ -871,6 +886,8 @@ body.modal-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .marec-shiftboard-dot { animation: none; }
   .deck-preview canvas { transition: none; }
+  .profile { opacity: 1; transform: none; filter: none; }
+  .profile.is-visible { animation: none; }
 }
 
 @media print {
