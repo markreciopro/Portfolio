@@ -9,6 +9,35 @@
     else fn();
   }
 
+  // ── Profile picture fade-in (waits for the image, replays when Summary is reopened) ──────────
+  const profileFade = {
+    img: null,
+    loaded: false,
+    play() {
+      const img = this.img;
+      if (!img || !this.loaded) return;
+      img.classList.remove("is-visible");
+      void img.offsetWidth; // restart the animation
+      img.classList.add("is-visible");
+    },
+    init() {
+      const img = document.querySelector(".profile");
+      if (!img) return;
+      this.img = img;
+      const done = () => {
+        if (this.loaded) return;
+        this.loaded = true;
+        this.play();
+      };
+      if (img.complete && img.naturalWidth > 0) done();
+      else {
+        img.addEventListener("load", done, { once: true });
+        // If the image fails, show whatever is there rather than leaving a blank circle
+        img.addEventListener("error", done, { once: true });
+      }
+    }
+  };
+
   // ── Tab navigation & deferred resume viewer ──────────
   ready(function () {
     const navLinks = document.querySelectorAll(".nav-link");
@@ -37,7 +66,10 @@
         tab.style.display = isMatch ? "block" : "none";
         if (isMatch) hydrateDeferredMedia(tab);
       });
+      if (target === "summary") profileFade.play();
     };
+
+    profileFade.init();
 
     const initialBtn = document.querySelector(".nav-link.active");
     if (initialBtn) activateTab(initialBtn.getAttribute("data-tab"));
