@@ -17,7 +17,7 @@
       const img = this.img;
       if (!img || !this.loaded) return;
       img.classList.remove("is-visible");
-      void img.offsetWidth; // restart the animation
+      void img.offsetWidth;
       img.classList.add("is-visible");
     },
     init() {
@@ -32,7 +32,6 @@
       if (img.complete && img.naturalWidth > 0) done();
       else {
         img.addEventListener("load", done, { once: true });
-        // If the image fails, show whatever is there rather than leaving a blank circle
         img.addEventListener("error", done, { once: true });
       }
     }
@@ -43,7 +42,6 @@
     const navLinks = document.querySelectorAll(".nav-link");
     const tabs     = document.querySelectorAll(".tab-content");
 
-    // Deferred iframes (resume) load only when their tab is activated
     const hydrateDeferredMedia = (container) => {
       if (!container) return;
       container.querySelectorAll("iframe[data-src]").forEach((frame) => {
@@ -82,9 +80,23 @@
         if (main) main.scrollTo({ top: 0, behavior: REDUCE ? "auto" : "smooth" });
       });
     });
+
+    // Resume iframe fallback if Google Docs Viewer fails to load
+    const resumeFrame = document.getElementById("resumeViewerFrame");
+    const resumeLink  = document.getElementById("resumeOpenLink");
+    if (resumeFrame) {
+      resumeFrame.addEventListener("error", () => {
+        const fallbackPdf = resumeFrame.getAttribute("data-fallback-pdf");
+        if (fallbackPdf && resumeFrame.dataset.fallbackApplied !== "true") {
+          resumeFrame.dataset.fallbackApplied = "true";
+          resumeFrame.src = `https://docs.google.com/gview?url=${encodeURIComponent(fallbackPdf)}&embedded=true`;
+          if (resumeLink) resumeLink.href = fallbackPdf;
+        }
+      });
+    }
   });
 
-  /* ---------- PROJECT REPORTS: in-page, view-only PDF rendering (no download, no external links) ---------- */
+  /* ---------- PROJECT REPORTS: in-page, view-only PDF rendering ---------- */
   ready(function () {
     var track = document.getElementById('projectTrack');
     if (!track) return;
@@ -112,6 +124,7 @@
       var list = [card.getAttribute('data-pdf'), card.getAttribute('data-pdf-fallback')];
       return list.filter(Boolean);
     }
+
     function getDoc(card) {
       var key = card.getAttribute('data-pdf');
       if (docCache[key]) return docCache[key];
@@ -148,7 +161,6 @@
       el.addEventListener('dragstart', function (e) { e.preventDefault(); });
     }
 
-    /* ----- card previews (page 1), rendered when near the screen ----- */
     var cards = Array.prototype.slice.call(track.querySelectorAll('.proj-card[data-pdf]'));
     function renderPreview(card) {
       var box = card.querySelector('.deck-preview');
@@ -165,6 +177,7 @@
         if (status) status.textContent = 'Preview unavailable right now. Select "View report" to try again.';
       });
     }
+
     if ('IntersectionObserver' in window) {
       var pio = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
@@ -176,7 +189,6 @@
       cards.forEach(renderPreview);
     }
 
-    /* ----- full viewer ----- */
     var modal = document.getElementById('reportModal');
     var body = document.getElementById('reportModalBody');
     var pages = document.getElementById('reportPages');
@@ -258,6 +270,7 @@
         if (myToken === token) msg.textContent = 'This report could not be loaded right now. Please try again, or contact mark.recio@marec.site.';
       });
     }
+
     function closeViewer() {
       if (modal.hidden) return;
       modal.hidden = true;
@@ -291,7 +304,6 @@
       }, 250);
     }, { passive: true });
 
-    /* ----- mouse drag to browse (touch and trackpad scroll natively) ----- */
     var down = false, moved = false, startX = 0, startLeft = 0;
     track.addEventListener('pointerdown', function (e) {
       if (e.pointerType !== 'mouse' || e.button !== 0) return;
